@@ -1,0 +1,56 @@
+<%= form_with(model: [@trip, @expense], local: true) do |form| %>
+  <% if @expense.errors.any? %>
+    <div style="background-color: #f8d7da; color: #721c24; padding: 15px; border-radius: 4px; margin-bottom: 20px; border: 1px solid #f5c6cb;">
+      <h2 style="margin-top: 0;"><%= pluralize(@expense.errors.count, "error") %> prohibited this expense from being saved:</h2>
+      <ul style="margin-bottom: 0;">
+        <% @expense.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div style="margin-bottom: 20px;">
+    <%= form.label :description, "Description", style: "display: block; font-weight: bold; margin-bottom: 5px;" %>
+    <%= form.text_field :description, placeholder: "e.g., Dinner, Gas, Hotel", class: "form-control", required: true, style: "width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" %>
+  </div>
+
+  <div style="margin-bottom: 20px;">
+    <%= form.label :amount, "Amount ($)", style: "display: block; font-weight: bold; margin-bottom: 5px;" %>
+    <%= form.number_field :amount, step: 0.01, min: 0.01, placeholder: "0.00", class: "form-control", required: true, style: "width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" %>
+  </div>
+
+  <div style="margin-bottom: 20px;">
+    <%= form.label :paid_by, "Who paid for this expense?", style: "display: block; font-weight: bold; margin-bottom: 8px;" %>
+    <% if @trip.participants_list.any? %>
+      <%= form.select :paid_by, @trip.participants_list, { prompt: "Select person" }, class: "form-control", required: true, style: "width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" %>
+    <% else %>
+      <p style="color: #666;">No participants added to this trip yet.</p>
+    <% end %>
+  </div>
+
+  <div style="margin-bottom: 20px;">
+    <%= form.label :shared_with, "Who is sharing this expense?", style: "display: block; font-weight: bold; margin-bottom: 10px;" %>
+    <% if @trip.participants_list.any? %>
+      <div style="display: grid; gap: 10px;">
+        <% @trip.participants_list.each do |participant| %>
+          <div style="display: flex; align-items: center;">
+            <%= check_box_tag "expense[shared_with][]", participant, 
+                @expense.shared_participants_list&.include?(participant), 
+                id: "expense_shared_with_#{participant.parameterize}", 
+                style: "margin-right: 10px; cursor: pointer;" %>
+            <%= label_tag "expense_shared_with_#{participant.parameterize}", participant, style: "cursor: pointer; margin: 0;" %>
+          </div>
+        <% end %>
+      </div>
+      <p style="color: #666; font-size: 12px; margin-top: 10px;">Select all participants who should split this expense equally.</p>
+    <% else %>
+      <p style="color: #666;">No participants added to this trip yet.</p>
+    <% end %>
+  </div>
+
+  <div style="display: flex; gap: 10px;">
+    <%= form.submit class: "btn btn-primary", style: "padding: 10px 20px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;" %>
+    <%= link_to "Cancel", @trip, class: "btn btn-secondary", style: "padding: 10px 20px; background-color: #6c757d; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;" %>
+  </div>
+<% end %>

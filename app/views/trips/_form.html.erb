@@ -1,0 +1,38 @@
+<%= form_with(model: trip) do |form| %>
+  <% if trip.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(trip.errors.count, "error") %> prohibited this trip from being saved:</h2>
+
+      <ul>
+        <% trip.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :name, "Trip Name", style: "display: block; font-weight: bold; margin-bottom: 5px;" %>
+    <%= form.text_field :name, placeholder: "e.g., Vegas Trip", required: true, style: "width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :start_date, "Start Date", style: "display: block; font-weight: bold; margin-bottom: 5px;" %>
+    <%= form.date_field :start_date, required: true, style: "width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :end_date, "End Date", style: "display: block; font-weight: bold; margin-bottom: 5px;" %>
+    <%= form.date_field :end_date, required: true, style: "width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :participants, "Participants (comma-separated)", style: "display: block; font-weight: bold; margin-bottom: 5px;" %>
+    <%= form.textarea :participants, placeholder: "e.g., Alice, Bob, Charlie", required: true, rows: 4, style: "width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-family: monospace;" %>
+    <p style="color: #666; font-size: 12px; margin-top: 5px;">Enter participant names separated by commas. Each name will be used to track expenses.</p>
+  </div>
+
+  <div>
+    <%= form.submit class: "btn btn-primary", style: "padding: 10px 20px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;" %>
+  </div>
+<% end %>

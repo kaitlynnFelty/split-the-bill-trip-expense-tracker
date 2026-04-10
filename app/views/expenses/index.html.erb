@@ -1,0 +1,109 @@
+<div class="expenses-container">
+  <h1>Expenses for <%= @trip.name %></h1>
+  
+  <div class="actions">
+    <%= link_to "Add New Expense", new_trip_expense_path(@trip), class: "btn btn-primary" %>
+    <%= link_to "Back to Trip", trip_path(@trip), class: "btn btn-secondary" %>
+  </div>
+
+  <% if @expenses.any? %>
+    <table class="expenses-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Description</th>
+          <th>Amount</th>
+          <th>Shared By</th>
+          <th>Per Person</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @expenses.each do |expense| %>
+          <tr>
+            <td><%= expense.date.strftime("%m/%d/%Y") %></td>
+            <td><%= expense.description %></td>
+            <td>$<%= number_with_precision(expense.amount, precision: 2) %></td>
+            <td><%= expense.shared_participants.join(", ") %></td>
+            <td>$<%= number_with_precision(expense.amount / expense.shared_participants.size, precision: 2) %></td>
+            <td>
+              <%= link_to "View", trip_expense_path(@trip, expense) %>
+              <%= link_to "Edit", edit_trip_expense_path(@trip, expense) %>
+              <%= link_to "Delete", trip_expense_path(@trip, expense), 
+                  data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="2"><strong>Total</strong></td>
+          <td><strong>$<%= number_with_precision(@expenses.sum(:amount), precision: 2) %></strong></td>
+          <td colspan="3"></td>
+        </tr>
+      </tfoot>
+    </table>
+  <% else %>
+    <p>No expenses yet. <%= link_to "Add the first expense", new_trip_expense_path(@trip) %>.</p>
+  <% end %>
+</div>
+
+<style>
+  .expenses-container {
+    padding: 20px;
+  }
+
+  .actions {
+    margin: 20px 0;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    margin-right: 10px;
+    text-decoration: none;
+    border-radius: 5px;
+  }
+
+  .btn-primary {
+    background-color: #007bff;
+    color: white;
+  }
+
+  .btn-secondary {
+    background-color: #6c757d;
+    color: white;
+  }
+
+  .expenses-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+
+  .expenses-table th,
+  .expenses-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .expenses-table th {
+    background-color: #f8f9fa;
+    font-weight: bold;
+  }
+
+  .expenses-table tbody tr:hover {
+    background-color: #f5f5f5;
+  }
+
+  .expenses-table a {
+    margin-right: 10px;
+    color: #007bff;
+    text-decoration: none;
+  }
+
+  .expenses-table a:hover {
+    text-decoration: underline;
+  }
+</style>

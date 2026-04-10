@@ -1,0 +1,203 @@
+/* app/assets/stylesheets/application.css
+	 Basic application stylesheet — refresh your development server to apply.
+*/
+
+/* Header styles only */
+.app-header {
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 1rem 0;
+  margin-bottom: 2rem;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.logo a {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #0f172a;
+  text-decoration: none;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.auth-buttons .btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.auth-buttons .btn:hover {
+  opacity: 0.9;
+}
+
+.auth-buttons .btn-primary {
+  background: #2563eb;
+  color: white;
+}
+
+.auth-buttons .btn-secondary {
+  background: #6b7280;
+  color: white;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Flash messages */
+.notice, .alert {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.notice {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+
+.alert {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+/* Settlement and Expense Styles */
+#expenses, #settlement {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: #f9fafb;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+#expenses h2, #settlement h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #1f2937;
+  font-size: 1.5rem;
+}
+
+#expenses h3, #settlement h3 {
+  color: #374151;
+  font-size: 1.125rem;
+  margin-bottom: 1rem;
+}
+
+.summary-section {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: white;
+  border-left: 4px solid #3b82f6;
+  border-radius: 4px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+
+th {
+  background-color: #f3f4f6;
+  padding: 0.75rem;
+  text-align: left;
+  font-weight: 600;
+  color: #1f2937;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+td {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0.75rem;
+  color: #374151;
+}
+
+tr:hover {
+  background-color: #f9fafb;
+}
+
+.balance-positive {
+  background-color: #ecfdf5;
+  color: #065f46;
+}
+
+.balance-positive td {
+  color: #065f46;
+}
+
+.balance-negative {
+  background-color: #fef2f2;
+  color: #7f1d1d;
+}
+
+.balance-negative td {
+  color: #7f1d1d;
+}
+
+.balance-zero {
+  background-color: #f3f4f6;
+  color: #374151;
+}
+
+#settlement ol {
+  margin: 1rem 0;
+  padding-left: 2rem;
+  line-height: 1.8;
+}
+
+#settlement li {
+  margin-bottom: 0.75rem;
+  color: #374151;
+}
+
+#settlement strong {
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background-color: #3b82f6;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.btn:hover {
+  background-color: #2563eb;
+}
+
+.btn-primary {
+  background-color: #10b981;
+}
+
+.btn-primary:hover {
+  background-color: #059669;
+}
+

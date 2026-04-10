@@ -1,0 +1,44 @@
+<% content_for :head do %>
+  <%= stylesheet_link_tag "auth", "data-turbo-track": "reload" %>
+<% end %>
+
+<div class="auth-container">
+  <div class="auth-card">
+    <h1>Sign Up</h1>
+
+    <% if @user.errors.any? %>
+      <div class="alert">
+        <ul>
+          <% @user.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_with model: @user, url: signup_path, class: "auth-form" do |f| %>
+      <div class="field">
+        <%= f.label :username %>
+        <%= f.text_field :username, required: true, autofocus: true %>
+      </div>
+
+      <div class="field">
+        <%= f.label :password %>
+        <%= f.password_field :password, required: true %>
+      </div>
+
+      <div class="field">
+        <%= f.label :password_confirmation, "Confirm Password" %>
+        <%= f.password_field :password_confirmation, required: true %>
+      </div>
+
+      <div class="actions">
+        <%= f.submit "Sign Up", class: "btn btn-primary" %>
+      </div>
+    <% end %>
+
+    <div class="auth-footer">
+      <%= link_to "Already have an account? Login", login_path, class: "link-secondary" %>
+    </div>
+  </div>
+</div>

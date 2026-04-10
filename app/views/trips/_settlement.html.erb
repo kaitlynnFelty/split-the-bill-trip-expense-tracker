@@ -1,0 +1,124 @@
+<div id="settlement">
+  <h2>Expense Summary & Settlement</h2>
+  
+  <% if @trip.expenses.any? %>
+    <div class="summary-section">
+      <h3>Money Spent</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Person</th>
+            <th>Amount Spent</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @trip.spent_by_person.each do |person, amount| %>
+            <tr>
+              <td><%= person %></td>
+              <td><%= number_to_currency(amount) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="summary-section">
+      <h3>Money Owed (Fair Share)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Person</th>
+            <th>Fair Share</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @trip.owed_by_person.each do |person, amount| %>
+            <tr>
+              <td><%= person %></td>
+              <td><%= number_to_currency(amount) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="summary-section">
+      <h3>Net Balance</h3>
+      <p><em>Positive = money owed to them, Negative = money they owe</em></p>
+      <table>
+        <thead>
+          <tr>
+            <th>Person</th>
+            <th>Balance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @trip.net_balance.each do |person, balance| %>
+            <tr class="<%= balance_class(balance) %>">
+              <td><%= person %></td>
+              <td><%= balance_text(balance) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="summary-section">
+      <h3>Settlement Transactions</h3>
+      <p><em>Complete these transactions to settle all debts:</em></p>
+      <% if @trip.settlement_transactions.any? %>
+        <ol>
+          <% @trip.settlement_transactions.each do |transaction| %>
+            <li>
+              <strong><%= transaction[:from] %></strong> pays <strong><%= number_to_currency(transaction[:amount]) %></strong> to <strong><%= transaction[:to] %></strong>
+            </li>
+          <% end %>
+        </ol>
+      <% else %>
+        <p>All expenses are settled! No transactions needed.</p>
+      <% end %>
+    </div>
+  <% else %>
+    <p>No expenses recorded yet. Add expenses to see the settlement breakdown.</p>
+  <% end %>
+</div>
+
+<style>
+  .balance-positive {
+    background-color: #d4edda;
+    color: #155724;
+  }
+  
+  .balance-negative {
+    background-color: #f8d7da;
+    color: #721c24;
+  }
+  
+  .balance-zero {
+    background-color: #e2e3e5;
+    color: #383d41;
+  }
+  
+  .summary-section {
+    margin: 20px 0;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+  
+  th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+  }
+  
+  th {
+    background-color: #f2f2f2;
+  }
+</style>

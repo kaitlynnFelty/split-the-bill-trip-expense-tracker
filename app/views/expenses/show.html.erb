@@ -1,0 +1,103 @@
+git <div class="container">
+  <h1>Expense Details</h1>
+  
+  <div class="expense-details">
+    <div class="detail-row">
+      <strong>Trip:</strong>
+      <%= link_to @trip.name, trip_path(@trip) %>
+    </div>
+
+    <div class="detail-row">
+      <strong>Description:</strong>
+      <%= @expense.description %>
+    </div>
+
+    <div class="detail-row">
+      <strong>Amount:</strong>
+      $<%= number_with_precision(@expense.amount, precision: 2) %>
+    </div>
+
+    <div class="detail-row">
+      <strong>Date:</strong>
+      <%= @expense.date.strftime("%B %d, %Y") %>
+    </div>
+
+    <div class="detail-row">
+      <strong>Shared by:</strong>
+      <%= @expense.shared_participants.join(", ") %>
+    </div>
+
+    <div class="detail-row">
+      <strong>Cost per person:</strong>
+      $<%= number_with_precision(@expense.amount / @expense.shared_participants.size, precision: 2) %>
+    </div>
+  </div>
+
+  <div class="actions">
+    <%= link_to "Edit", edit_trip_expense_path(@trip, @expense), class: "btn btn-primary" %>
+    <%= link_to "Delete", trip_expense_path(@trip, @expense), 
+        data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, 
+        class: "btn btn-danger" %>
+    <%= link_to "Back to Expenses", trip_expenses_path(@trip), class: "btn btn-secondary" %>
+  </div>
+</div>
+
+<style>
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  h1 {
+    margin-bottom: 30px;
+  }
+
+  .expense-details {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+
+  .detail-row {
+    padding: 10px 0;
+    border-bottom: 1px solid #dee2e6;
+  }
+
+  .detail-row:last-child {
+    border-bottom: none;
+  }
+
+  .detail-row strong {
+    display: inline-block;
+    width: 150px;
+  }
+
+  .actions {
+    margin-top: 20px;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    margin-right: 10px;
+    text-decoration: none;
+    border-radius: 5px;
+  }
+
+  .btn-primary {
+    background-color: #007bff;
+    color: white;
+  }
+
+  .btn-secondary {
+    background-color: #6c757d;
+    color: white;
+  }
+
+  .btn-danger {
+    background-color: #dc3545;
+    color: white;
+  }
+</style>
